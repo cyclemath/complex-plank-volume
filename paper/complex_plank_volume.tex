@@ -1,0 +1,327 @@
+% English research manuscript, version 0.1, 26 December 2026.
+% Compile with pdflatex (twice for cross-references).
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=19mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,array,enumitem,tikz,xurl,hyperref}
+\usetikzlibrary{arrows.meta}
+\hypersetup{hidelinks,pdftitle={A Volumetric Form of the Complex Plank Theorem and Gaussian Upper Orthant Dependence},pdfauthor={Edited and released by cyclemath}}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{1pt}
+\setlist{nosep,leftmargin=2em}
+\allowdisplaybreaks[2]
+\emergencystretch=2em
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\CP}{\mathbb{CP}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\ip}[2]{\langle#1,#2\rangle}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\insight}[1]{\par\medskip\noindent\textbf{Structural insight.} #1\par}
+\newcommand{\intuition}[1]{\par\medskip\noindent\textbf{Intuition.} #1\par}
+\title{\bfseries A Volumetric Form of the Complex Plank Theorem\\and Gaussian Upper Orthant Dependence}
+\author{Edited and released by cyclemath}
+\date{Version 0.1\quad December 26, 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Abstract.} Let $v_1,\ldots,v_n$ be unit vectors in $\C^d$ and let $t_1,\ldots,t_n$ be positive numbers with sum $T<1$. Ball's complex plank theorem gives a point $u$ of the unit sphere with $\abs{\ip{v_i}{u}}^2\ge t_i$ for every $i$. We prove that the set of all such points has normalized measure at least $(1-T)^{d-1}$. There is no restriction on the number of vectors or on their directions, and orthogonal vectors attain the bound when $n\le d$. Integration over the radius shows that the squared moduli of every centered circular complex Gaussian vector are positively upper orthant dependent. We also prove a polynomial form. If $P_1,\ldots,P_n$ are nonconstant homogeneous polynomials and $\sum_i\deg P_i\sin^2r_i<1$, then the points at angular distance at least $r_i$ from the zero set of $P_i$ for every $i$ have measure at least $(1-\sum_i\deg P_i\sin^2r_i)^{d-1}$. Homogenization gives corresponding bounds in balls and under Gaussian measure for arbitrary nonconstant complex polynomials. The proof is short and elementary. We count the homogeneous polynomials of a large degree that are divisible by prescribed powers of the given forms. By the maximum modulus principle, these polynomials are exponentially small wherever one of the conditions fails. The dimension of the space they form therefore bounds the measure of the remaining set from below. The bound has the same form as the one predicted for real spheres by the weighted volumetric zone conjecture.
+
+\medskip\noindent\textbf{Key words and phrases.} Complex plank theorem, homogeneous polynomials, maximum modulus principle, tubes about complex hypersurfaces, circular complex Gaussian vector, positive upper orthant dependence, spherical zones.
+
+\medskip\noindent\textbf{Status and attribution.} This is an AI-assisted research manuscript. Generative AI, including OpenAI's ChatGPT, was used to carry out a substantial majority of the mathematical exploration, proof development, proof revision, literature comparison, and diagnostic checking underlying this manuscript. cyclemath formulated and directed the investigation, questioned intermediate claims, requested simplifications and corrections, and prepared the manuscript for public release. The mathematical arguments have not received independent verification by a subject-matter expert, and the manuscript has not undergone peer review. Numerical checks are diagnostics, not proofs.
+
+\section{Introduction and main theorem}
+The Hermitian product $\ip xy=\sum_j\bar x_jy_j$ on $\C^d$ is linear in the second argument. Let $U$ be uniformly distributed on the unit sphere of $\C^d$, and let $Z$ be a standard complex Gaussian vector, with density $\pi^{-d}e^{-\norm z^2}$. We write $B_R$ for the ball of radius $R$ about the origin and $\abs{\,\cdot\,}$ for $2d$-dimensional Lebesgue volume.
+\begin{theorem}[Main theorem]\label{thm:main}
+Let $d,n\ge1$, let $v_1,\ldots,v_n\in\C^d$ be unit vectors, and let $t_1,\ldots,t_n>0$. Put
+\[
+ T=\sum_{i=1}^nt_i,\qquad E=\{z\in\C^d:\abs{\ip{v_i}{z}}^2\ge t_i\text{ for every }i\}.
+\]
+\begin{enumerate}[label=(\roman*)]
+\item If $T<1$, then
+\begin{equation}\label{eq:main}
+ \boxed{\quad\Prb\bigl(\abs{\ip{v_i}{U}}^2\ge t_i\text{ for every }i\bigr)\ \ge\ (1-T)^{d-1}.\quad}
+\end{equation}
+\item If $R^2>T$, then $\abs{E\cap B_R}\ge(1-T/R^2)^d\,\abs{B_R}$.
+\item For every value of $T$,
+\begin{equation}\label{eq:gauss}
+ \Prb\bigl(\abs{\ip{v_i}{Z}}^2\ge t_i\text{ for every }i\bigr)\ \ge\ e^{-T}=\prod_{i=1}^n\Prb\bigl(\abs{\ip{v_i}{Z}}^2\ge t_i\bigr).
+\end{equation}
+\item If $v_1,\ldots,v_n$ are orthogonal, equality holds in (i), (ii) and (iii).
+\end{enumerate}
+\end{theorem}
+We do not claim a classification of the equality cases. Ball's complex plank theorem \cite{ball} says that the set in \eqref{eq:main} is not empty. Theorem~\ref{thm:main} says how large it must be. The points of the sphere violating the $i$th condition form a tube around the section by the complex hyperplane $v_i^\perp$, and this tube has measure $1-(1-t_i)^{d-1}$. The right side of \eqref{eq:main} is therefore the measure left by a single tube with threshold $T$. Among all systems with a given sum $T<1$, the forbidden region is largest when the whole sum is spent on one direction. For $d\ge3$ and $n\ge2$ this is stronger than adding the measures of the tubes. For example, let $d=3$ and take two conditions with $t_i=0.2$. Each tube has measure $0.36$, so the union bound leaves $0.28$, while \eqref{eq:main} leaves $0.36$.
+
+\subsection{Polynomials in place of linear forms}\label{sec:polyform}
+Let $d\ge2$, and let $P$ be a nonconstant homogeneous polynomial on $\C^d$. For a unit vector $u$ put
+\[
+ \sigma_P(u)=\min\bigl\{1-\abs{\ip wu}^2:\norm w=1,\ P(w)=0\bigr\}.
+\]
+This is $\sin^2$ of the angular distance on the unit sphere from $u$ to the zero set of $P$, because the zero set is invariant under multiplication by $e^{i\theta}$. If $P(z)=\ip vz$ with a unit vector $v$, then $\sigma_P(u)=\abs{\ip vu}^2$, since the largest value of $\abs{\ip wu}$ for unit vectors $w\perp v$ is the length of the projection of $u$ onto $v^\perp$.
+\begin{theorem}[Polynomial form]\label{thm:poly}
+Let $d\ge2$, let $P_1,\ldots,P_n$ be nonconstant homogeneous polynomials on $\C^d$, and let $t_1,\ldots,t_n>0$ satisfy $T=\sum_it_i\deg P_i<1$. Then
+\[
+ \Prb\bigl(\sigma_{P_i}(U)\ge t_i\text{ for every }i\bigr)\ge(1-T)^{d-1}.
+\]
+\end{theorem}
+For linear forms this is part (i) of Theorem~\ref{thm:main}. For $n=1$ and $t_1=\sin^2r$ it bounds the tube of angular radius $r$ about a complex hypersurface of degree $a$ in $\CP^{d-1}$. The normalized volume of this tube is at most $1-(1-a\sin^2r)^{d-1}$ whenever $a\sin^2r<1$. The hypersurface may be singular or reducible. For a smooth hypersurface and small $r$ equality holds by a formula of Gray \cite{gray}. Corollary~\ref{c:affine} extends parts (ii) and (iii) of Theorem~\ref{thm:main} to arbitrary nonconstant polynomials, and in particular to shifted conditions $\abs{\ip{v_i}z-b_i}^2\ge t_i$.
+
+\subsection{Orthogonal directions}\label{sec:orth}
+Part (iv) is a direct calculation. The variables $\abs{Z_1}^2,\ldots,\abs{Z_d}^2$ are independent and exponential of rate one. Dividing them by their sum shows that $(\abs{U_1}^2,\ldots,\abs{U_d}^2)$ is uniform on the simplex $\Delta=\{x\ge0,\ \sum_jx_j=1\}$. After a unitary change of coordinates we may take $v_i=e_i$ for $i\le n\le d$. Set $t_i=0$ for $n<i\le d$. The conditions select
+\[
+ \{x\in\Delta:x_i\ge t_i\text{ for every }i\}=t+(1-T)\Delta,
+\]
+a smaller copy of $\Delta$ whose share of the $(d-1)$-dimensional volume is $(1-T)^{d-1}$. In the ball $B_R$ the vector $(\abs{z_j}^2)_j$ is uniform on $\{x\ge0,\ \sum_jx_j\le R^2\}$, and the same translation gives $(1-T/R^2)^d$. The Gaussian case follows from independence.
+\begin{center}
+\begin{tikzpicture}[every node/.style={font=\small}]
+\begin{scope}[yshift=.95cm]
+\fill[teal!25] (0,0) circle (.95);
+\foreach \a in {0,120,240}{\fill[gray!55,rotate=\a] (0,.491) ellipse (.414 and .339);}
+\draw[black!70] (0,0) circle (.95);
+\end{scope}
+\node[align=center] at (0,-.72) {$d=2$: the conditions exclude\\round caps of the sphere $\CP^1$};
+\begin{scope}[xshift=6.6cm]
+\fill[gray!45] (0,1.9)--(-1.1,0)--(1.1,0)--cycle;
+\fill[teal!45] (0,1.33)--(-.605,.285)--(.605,.285)--cycle;
+\draw[black!60,very thin] (-.935,.285)--(.935,.285) (-.165,1.615)--(.77,0) (.165,1.615)--(-.77,0);
+\draw[black!70] (0,1.9)--(-1.1,0)--(1.1,0)--cycle;
+\node[align=center] at (0,-.72) {$d=3$, orthogonal directions:\\the simplex $\Delta$ and its copy of ratio $1-T$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\subsection{A formula shared with the real problem}\label{sec:shared}
+The right side of \eqref{eq:main} is an average of a two-dimensional union bound. Write $x_+=\max\{x,0\}$.
+\begin{proposition}[Two-dimensional form of the bound]\label{p:planar}
+Let $d\ge2$ and $T<1$, and let $\rho$ be the length of the orthogonal projection of $U$ onto a fixed two-dimensional complex subspace. Then
+\begin{equation}\label{eq:planar}
+ (1-T)^{d-1}=\E\Bigl(1-\sum_{i=1}^n\min\Bigl\{\frac{t_i}{\rho^2},1\Bigr\}\Bigr)_+ .
+\end{equation}
+\end{proposition}
+\begin{proof}
+If some minimum equals one, then $t_i\ge\rho^2$ for some $i$, and both the positive part in \eqref{eq:planar} and $(1-T/\rho^2)_+$ are zero. Hence the right side is $\E(1-T/\rho^2)_+$. For $d=2$ we have $\rho=1$. For $d\ge3$ the variable $\rho^2$ has the law $\operatorname{Beta}(2,d-2)$, and two integrations by parts give
+\[
+ (d-1)(d-2)\int_T^1\Bigl(1-\frac Tx\Bigr)x(1-x)^{d-3}\,dx=(1-T)^{d-1}.\qedhere
+\]
+\end{proof}
+On the unit sphere of $\C^2$ the set $\{\abs{\ip v\cdot}<a\}$ has measure $\min\{a^2,1\}$, which is the summand in \eqref{eq:planar} with $a=\sqrt{t_i}/\rho$. On the unit circle in $\R^2$ the corresponding measure is $\frac2\pi\arcsin\min\{a,1\}$. For unit vectors $v_i\in\R^d$ and $U$ uniform on the real unit sphere, the weighted form of Kunisky's volumetric zone conjecture \cite{kunisky,wvzc} is the inequality
+\begin{equation}\label{eq:real}
+ \Prb\bigl(\abs{\ip{v_i}{U}}\ge a_i\text{ for every }i\bigr)\ \ge\ \E\Bigl(1-\frac2\pi\sum_{i=1}^n\arcsin\min\Bigl\{\frac{a_i}{\rho},1\Bigr\}\Bigr)_+,
+\end{equation}
+where $\rho$ is now the length of the projection of $U$ onto a real two-plane. Thus \eqref{eq:main} and \eqref{eq:real} are the same statement over $\C$ and over $\R$. The extremal arrangements differ, and we know of no implication between the two inequalities.
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Comparison & Real unit sphere & Complex unit sphere\\
+\midrule
+Measure of one zone in dimension two & $\frac2\pi\arcsin\min\{a,1\}$ & $\min\{a^2,1\}$\\[2pt]
+Positive lower bound & $\sum_i\arcsin a_i<\pi/2$ & $\sum_ia_i^2<1$\\[2pt]
+Covering theorem & Jiang and Polyanskii \cite{jp} & Ball \cite{ball}\\[2pt]
+Volume bound & Rank at most four \cite{wvzc} & Theorem~\ref{thm:main}\\[2pt]
+Attaining arrangement & A pencil of lines in one plane & Orthogonal directions, $n\le d$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Homogeneous polynomials on the sphere}\label{sec:poly}
+Let $d\ge2$, and let $\mathcal P_N$ be the space of homogeneous polynomials of degree $N$ on $\C^d$. Its dimension is $D_N=\binom{N+d-1}{d-1}$. We use the norm $\norm q=(\E\abs{q(U)}^2)^{1/2}$ on $\mathcal P_N$. For a subspace $W\ne0$ of $\mathcal P_N$ and a unit vector $u$ put
+\[
+ B_W(u)=\max\bigl\{\abs{q(u)}^2:q\in W,\ \norm q=1\bigr\}.
+\]
+\begin{lemma}[Dimension count]\label{l:dim}
+We have $\E B_W(U)=\dim W$, and $B_W(u)\le D_N$ for every unit vector $u$. Consequently
+\begin{equation}\label{eq:sup}
+ \abs{q(z)}^2\le D_N\norm q^2\norm z^{2N}\qquad(q\in\mathcal P_N,\ z\in\C^d).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $q_1,\ldots,q_r$ be an orthonormal basis of $W$. The equality case of the Cauchy--Schwarz inequality gives $B_W=\sum_j\abs{q_j}^2$ on the sphere, so $\E B_W(U)=r$. The function $B_{\mathcal P_N}$ is invariant under unitary maps, because composition with a unitary map preserves $\mathcal P_N$ and its norm. It is therefore constant on the sphere, and the constant is its mean $D_N$. Finally $B_W\le B_{\mathcal P_N}$, and \eqref{eq:sup} follows by homogeneity.
+\end{proof}
+\begin{lemma}[Localization]\label{l:loc}
+Let $W_N\subseteq\mathcal P_N$ be nonzero subspaces, given for all large $N$, and let $A$ be a measurable subset of the unit sphere. If $B_{W_N}(u)/D_N\to0$ for almost every $u\notin A$, then
+\begin{equation}\label{eq:loc}
+ \Prb(U\in A)\ge\limsup_{N\to\infty}\frac{\dim W_N}{D_N}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{l:dim}, $\dim W_N/D_N=\E\,B_{W_N}(U)/D_N$ and $0\le B_{W_N}/D_N\le1$. The part of the mean over $A$ is at most $\Prb(U\in A)$. The part over the complement tends to zero by dominated convergence.
+\end{proof}
+For $0<x<s<1$ let
+\[
+ h(s,x)=s\log\frac sx+(1-s)\log\frac{1-s}{1-x},\qquad h(s,0)=\infty .
+\]
+Since $h(s,s)=0$ and $\partial_xh(s,x)=(x-s)/(x(1-x))$, we have $h(s,x)>0$ for $0\le x<s$.
+\begin{lemma}[Factors of high multiplicity]\label{l:small}
+Let $P$ be a nonconstant homogeneous polynomial on $\C^d$, let $1\le k<N$, and let $q\in\mathcal P_N$ be divisible by $P^k$. If $u$ is a unit vector and $x=\sigma_P(u)<s=k/N$, then
+\[
+ \abs{q(u)}^2\le D_N\norm q^2\,e^{-Nh(s,x)} .
+\]
+\end{lemma}
+\begin{proof}
+If $x=0$, then $P(u)=0$ and $q(u)=0$. Let $x>0$, and choose a unit vector $w$ with $P(w)=0$ and $\abs{\ip wu}^2=1-x$. Write $u=y+\zeta v$, where $y$ is a multiple of $w$ and $v\perp w$ is a unit vector. Then $\abs\zeta^2=x$ and $\norm y^2=1-x$. The polynomial $\xi\mapsto P(y+\xi v)$ vanishes at $\xi=0$, because $P(y)=0$ by homogeneity. Hence $\xi^{-k}q(y+\xi v)$ is a polynomial in $\xi\in\C$. For every $r$ with $r^2>x$ the maximum modulus principle on the disk $\abs\xi\le r$ and \eqref{eq:sup} give
+\[
+ \abs{q(u)}^2\le\Bigl(\frac x{r^2}\Bigr)^k\max_{\abs\xi=r}\abs{q(y+\xi v)}^2\le D_N\norm q^2\Bigl(\frac x{r^2}\Bigr)^k(1-x+r^2)^N .
+\]
+Take $r^2=s(1-x)/(1-s)$, which exceeds $x$. Then $1-x+r^2=(1-x)/(1-s)$, and the last two factors become
+\[
+ \Bigl[\Bigl(\frac xs\Bigr)^s\Bigl(\frac{1-x}{1-s}\Bigr)^{1-s}\Bigr]^N=e^{-Nh(s,x)}.\qedhere
+\]
+\end{proof}
+
+\section{Proof of the main theorem}\label{sec:proof}
+\begin{proof}[Proof of Theorem~\ref{thm:poly}]
+Let $a_i=\deg P_i$, and let $A$ be the set of unit vectors $u$ with $\sigma_{P_i}(u)\ge t_i$ for every $i$. For large $N$ put $k_i=\lfloor Nt_i\rfloor$ and $m=N-\sum_ia_ik_i\ge(1-T)N$, and consider
+\[
+ W_N=\bigl\{p\,P_1^{k_1}\cdots P_n^{k_n}:p\in\mathcal P_m\bigr\}\subset\mathcal P_N,\qquad\dim W_N=D_m .
+\]
+Let $u\notin A$. Then $x=\sigma_{P_i}(u)<t_i$ for some $i$. Since $k_i/N\to t_i<1$, Lemma~\ref{l:small} gives $B_{W_N}(u)/D_N\le e^{-Nh(k_i/N,x)}$ for all large $N$. The right side tends to zero, because $h(k_i/N,x)\to h(t_i,x)>0$. Hence Lemma~\ref{l:loc} applies. Since
+\[
+ \frac{D_m}{D_N}=\prod_{j=1}^{d-1}\frac{m+j}{N+j}\ge\Bigl(\frac mN\Bigr)^{d-1}\ge(1-T)^{d-1},
+\]
+it gives $\Prb(U\in A)\ge(1-T)^{d-1}$.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:main}(i)]
+For $d=1$ we have $\abs{\ip{v_i}U}^2=1>t_i$, and both sides equal one. For $d\ge2$ apply Theorem~\ref{thm:poly} to the linear forms $P_i(z)=\ip{v_i}z$.
+\end{proof}
+\begin{corollary}[Existence at $T=1$]\label{c:ball}
+If $\sum_it_i\deg P_i=1$ in the setting of Theorem~\ref{thm:poly}, there is a unit vector $u$ with $\sigma_{P_i}(u)\ge t_i$ for every $i$.
+\end{corollary}
+\begin{proof}
+Let $0<\lambda<1$. Theorem~\ref{thm:poly} with $\lambda t_i$ in place of $t_i$ gives a set of measure at least $(1-\lambda)^{d-1}>0$. Hence there is a unit vector $u_\lambda$ with $\sigma_{P_i}(u_\lambda)\ge\lambda t_i$ for every $i$. The functions $\sigma_{P_i}$ are continuous and the sphere is compact, so a limit point of $u_\lambda$ as $\lambda\uparrow1$ has the required property.
+\end{proof}
+For linear forms Corollary~\ref{c:ball} is Ball's complex plank theorem \cite{ball}. The general case is contained in a theorem of Glazyrin, Karasev and Polyanskii \cite[Theorem~1.10]{gkp}.
+\begin{proof}[Proof of Theorem~\ref{thm:main}(ii)--(iv)]
+Apply (i) with $t_i/r^2$ in place of $t_i$. For every $r>0$,
+\[
+ \Prb(rU\in E)\ge\Bigl(1-\frac T{r^2}\Bigr)_+^{d-1},
+\]
+where the right side is read as zero for $r^2\le T$. Polar coordinates give
+\[
+ \frac{\abs{E\cap B_R}}{\abs{B_R}}=\frac{2d}{R^{2d}}\int_0^Rr^{2d-1}\Prb(rU\in E)\,dr\ge\frac{2d}{R^{2d}}\int_{\sqrt T}^Rr(r^2-T)^{d-1}\,dr=\Bigl(1-\frac T{R^2}\Bigr)^d .
+\]
+For (iii) we use that $e^{-\norm z^2}=\int_{\norm z}^\infty2Re^{-R^2}\,dR$ and $\abs{B_R}=\pi^dR^{2d}/d!$. If a measurable set $E$ satisfies $\abs{E\cap B_R}\ge(1-T/R^2)_+^d\,\abs{B_R}$ for every $R>0$, then
+\begin{equation}\label{eq:layer}
+ \Prb(Z\in E)=\pi^{-d}\int_0^\infty2Re^{-R^2}\abs{E\cap B_R}\,dR\ge\frac1{d!}\int_T^\infty e^{-s}(s-T)^d\,ds=e^{-T}.
+\end{equation}
+By (ii) this applies to the set $E$ of the theorem. Each $\abs{\ip{v_i}Z}^2$ is exponential of rate one, which gives the product form in \eqref{eq:gauss}. Part (iv) was proved in Section~\ref{sec:orth}.
+\end{proof}
+\insight{The prescribed factors use up the part $TN$ of the degree $N$, whatever the zero sets look like. The polynomials containing them form the fraction $D_m/D_N\to(1-T)^{d-1}$ of all dimensions. No point of the sphere can carry more than $D_N$, and the points violating a condition carry almost nothing. The total $D_m$ therefore needs a set of measure at least about $D_m/D_N$. For the linear forms with orthogonal directions $v_i=e_i$ the space $W_N$ is spanned by the monomials $z^\alpha$ with $\alpha_i\ge k_i$, and the points $\alpha/N$ fill the small simplex $t+(1-T)\Delta$ of Section~\ref{sec:orth}.}
+\intuition{A polynomial divisible by a high power of $P_i$ has a deep valley around the zero set of $P_i$. The width of the valley is determined by the multiplicity, and for multiplicity $t_iN$ the valley contains the tube $\sigma_{P_i}<t_i$. Polynomials with all these valleys must live on the rest of the sphere, so the rest cannot be small.}
+
+\subsection{Affine polynomial tubes in balls and under Gaussian measure}\label{sec:affine}
+\begin{corollary}[Nonhomogeneous polynomials]\label{c:affine}
+Let $d\ge1$, let $p_1,\ldots,p_n$ be nonconstant polynomials on $\C^d$ with degrees $a_i$ and zero sets $V_i$, and let $\delta_1,\ldots,\delta_n>0$. Put
+\[
+ A=\sum_{i=1}^na_i\delta_i^2,\qquad E=\{z\in\C^d:\operatorname{dist}(z,V_i)\ge\delta_i\text{ for every }i\},
+\]
+with the Euclidean distance. Then for every $R>0$
+\begin{equation}\label{eq:affball}
+ \boxed{\quad\abs{E\cap B_R}\ \ge\ \Bigl(1-\frac A{R^2}\Bigr)_+^d\,\abs{B_R},\quad}
+\end{equation}
+and
+\begin{equation}\label{eq:affgauss}
+ \boxed{\quad\Prb(Z\in E)\ \ge\ e^{-A}.\quad}
+\end{equation}
+\end{corollary}
+If $p_i(z)=\ip{v_i}z-b_i$ with $\norm{v_i}=1$, then $\operatorname{dist}(z,V_i)=\abs{\ip{v_i}z-b_i}$. Thus arbitrary shifts preserve the lower bounds in Theorem~\ref{thm:main}(ii) and (iii). Centered orthogonal forms attain both bounds when $n\le d$. For shifted forms the right side of \eqref{eq:affgauss} is still the product of the probabilities for the centered forms, not for the shifted ones.
+\begin{proof}
+By \eqref{eq:layer}, with $A$ in place of $T$, it suffices to prove \eqref{eq:affball}, and we may assume $A<R^2$. Let $L>0$. The expressions $P_i(w,\zeta)=\zeta^{a_i}p_i(Lw/\zeta)$ with $w\in\C^d$ and $\zeta\in\C$ extend to homogeneous polynomials of degree $a_i$ on $\C^{d+1}$. Let $U=(w,\zeta)$ be uniform on the unit sphere of $\C^{d+1}$, and put $z=Lw/\zeta$.
+
+We first bound the density of $z$. The vector $w/\zeta$ has the law of $Z'/\eta$, where $(Z',\eta)$ is a standard complex Gaussian vector in $\C^d\times\C$. For fixed $\eta$ the density of $Z'/\eta$ at $y$ is $\pi^{-d}\abs\eta^{2d}e^{-\abs\eta^2\norm y^2}\le\pi^{-d}\abs\eta^{2d}$, and $\E\abs\eta^{2d}=d!$. Hence the density of $z$ is at most $d!/(\pi^dL^{2d})$.
+
+Next we translate the conditions. Since $\abs\zeta^{-2}=1+\norm z^2/L^2$, the condition $\abs\zeta^2\ge L^2/(L^2+R^2)$ means that $\norm z\le R$. If $\xi\in V_i$, then $P_i(\xi,L)=L^{a_i}p_i(\xi)=0$. The vector $U$ is a multiple of $(z,L)$, so
+\[
+ \sigma_{P_i}(U)\le\frac{\norm{(z,L)-(\xi,L)}^2}{\norm{(z,L)}^2}\le\frac{\norm{z-\xi}^2}{L^2}.
+\]
+Thus $\sigma_{P_i}(U)\ge\delta_i^2/L^2$ implies $\operatorname{dist}(z,V_i)\ge\delta_i$. We apply Theorem~\ref{thm:poly} on $\C^{d+1}$ to the linear form $\zeta$ with the threshold $L^2/(L^2+R^2)$ and to $P_1,\ldots,P_n$ with the thresholds $\delta_i^2/L^2$. For large $L$ this gives
+\[
+ \Bigl(\frac{R^2}{L^2+R^2}-\frac A{L^2}\Bigr)^d\le\Prb\bigl(\norm z\le R\text{ and }z\in E\bigr)\le\frac{d!}{\pi^dL^{2d}}\,\abs{E\cap B_R}.
+\]
+Multiply by $\pi^dL^{2d}/d!$ and let $L\to\infty$. The result is $\abs{E\cap B_R}\ge\frac{\pi^d}{d!}(R^2-A)^d$, which is \eqref{eq:affball}.
+\end{proof}
+The set $E$ is closed. Applying \eqref{eq:affball} to radii slightly larger than $R$, we see that the closed ball of radius $R$ still contains a point of $E$ when $A=R^2$.
+
+\medskip\noindent\textbf{Why the ball matters.} The spherical bound does not extend to all polynomials. For $d=1$ and $p(z)=z-1$ the arc $\abs{z-1}<\delta$ of the unit circle has positive measure, while the bound would leave the full measure $(1-\delta^2)^0=1$. For $d=2$ the zero set of $p(z)=2z_1z_2-1$ touches the unit sphere along the circle $z_2=\bar z_1$, $\abs{z_1}^2=\frac12$. The two surfaces separate only quadratically in the direction in which $\abs{z_1}$ varies. The points of the sphere at distance less than $\delta$ from the zero set therefore have measure at least $c\,\delta^{3/2}$ with a constant $c>0$, while the bound would allow only $2\delta^2$. For shifted linear forms and $d=2$ the union bound still gives \eqref{eq:main}, because $\ip vU$ is uniform in the unit disk when $\norm v=1$. The role of homogeneity on the sphere is also discussed in \cite[Remark~1.12]{gkp}.
+
+\section{Consequences for complex Gaussian vectors}
+A centered complex Gaussian vector $X=(X_1,\ldots,X_n)$ is \emph{circular} if $e^{i\theta}X$ has the same law as $X$ for every real $\theta$. Its law is determined by the covariance matrix $(\E X_i\overline{X_j})_{i,j}$, which may be any Hermitian positive semidefinite matrix.
+\begin{corollary}[Positive upper orthant dependence]\label{c:puod}
+Let $X$ be a centered circular complex Gaussian vector, possibly degenerate. For all $c_1,\ldots,c_n\ge0$,
+\begin{equation}\label{eq:puod}
+ \Prb(\abs{X_i}^2\ge c_i\text{ for every }i)\ge\prod_{i=1}^n\Prb(\abs{X_i}^2\ge c_i).
+\end{equation}
+For all nondecreasing functions $g_1,\ldots,g_n:[0,\infty)\to[0,\infty)$, with the convention $0\cdot\infty=0$,
+\begin{equation}\label{eq:product}
+ \E\prod_{i=1}^ng_i(\abs{X_i}^2)\ge\prod_{i=1}^n\E g_i(\abs{X_i}^2).
+\end{equation}
+\end{corollary}
+\begin{proof}
+A square root of the covariance matrix gives vectors $w_i\in\C^n$ such that $X$ has the law of $(\ip{w_i}Z)_i$. Indices with $c_i=0$ can be omitted. If $w_i=0$ for a remaining index, both sides of \eqref{eq:puod} are zero. Otherwise apply \eqref{eq:gauss} with $v_i=w_i/\norm{w_i}$ and $t_i=c_i/\norm{w_i}^2$.
+
+For \eqref{eq:product} write $g_i(x)=\int_0^\infty\mathbf1\{g_i(x)>r\}\,dr$. Each set $\{x:g_i(x)>r\}$ is empty or a half-line. By \eqref{eq:puod}, also with some of the inequalities strict (replace $c_i$ by $c_i+1/k$ and let $k\to\infty$), the product inequality holds for the indicator functions. Integrate over all the levels.
+\end{proof}
+For $g_i(x)=x^{\alpha_i}$ with $\alpha_i\ge0$, \eqref{eq:product} is the product inequality for the moments of the moduli. This case is known \cite[Theorem~3]{bce}. The inequality \eqref{eq:puod} compares the joint tails themselves. We do not assert positive association or a version for blocks of variables.
+\begin{corollary}[The least modulus]\label{c:min}
+If in addition $\E\abs{X_i}^2=1$ for every $i$, then $\Prb(\min_i\abs{X_i}^2\ge s)\ge e^{-ns}$ for $s\ge0$, and for every $p>0$
+\[
+ \E\min_{1\le i\le n}\abs{X_i}^{2p}\ge\frac{\Gamma(1+p)}{n^p}.
+\]
+Equality holds in both when $X_1,\ldots,X_n$ are independent.
+\end{corollary}
+\begin{proof}
+The first claim is \eqref{eq:puod} with $c_i=s$. Integrate it against $ps^{p-1}\,ds$.
+\end{proof}
+For real Gaussian vectors with three or four coordinates of unit variance, independent coordinates do not minimize these moments \cite{wvzc}. Identifying the minimizer for every number of coordinates is the subject of the conjectures of Litvak and Kunisky \cite{kunisky}.
+
+\section{Scope of the bound}\label{sec:scope}
+\subsection{More vectors than dimensions}
+When $n>d$ the vectors cannot be orthogonal, and the bound \eqref{eq:main} need not be the exact minimum. This already happens for $d=2$. If $x\in S^2$ denotes the image of $u$ under the Hopf map and $\hat v$ that of $v$, then
+\[
+ \abs{\ip vu}^2=\tfrac12(1+\hat v\cdot x),
+\]
+and $x$ is uniform on $S^2$ when $u$ is uniform. The $i$th condition therefore excludes an open round cap whose share of the area is exactly $t_i$, and \eqref{eq:main} is the union bound. Equality holds if and only if the caps are pairwise disjoint. Take three equal caps with $\frac14<t<\frac13$. Two of the three centers are at angular distance at most $2\pi/3$, whereas the angular radius $\vartheta$ of the caps satisfies $\sin^2(\vartheta/2)=t>\frac14$, that is, $\vartheta>\pi/3$. The two caps overlap and the inequality is strict. For $n>d$ the least possible measure is thus a separate problem, which for $d=2$ asks how much of a sphere can be covered by caps of prescribed sizes. The Gaussian bound \eqref{eq:gauss} depends only on the Gram matrix, and it is attained for every $n$ by independent coordinates.
+
+\subsection{Why the argument is complex}
+The product bound \eqref{eq:gauss} has no direct real analogue. Let $G$ be a standard Gaussian vector in $\R^2$ and let $w_1,w_2,w_3$ be unit vectors at angles $0,\pi/3,2\pi/3$. Every unit vector $x$ satisfies $\min_i\abs{w_i\cdot x}\le\frac12$. If $\abs{w_i\cdot G}\ge s$ for all three $i$, then $\norm G\ge2s$, an event of probability $e^{-2s^2}$. The product of the three marginal probabilities is at least a constant multiple of $s^{-3}e^{-3s^2/2}$ for $s\ge1$, which is larger for large $s$. Already for $s=3$ the joint probability is at most $1.53\cdot10^{-8}$, while the product is greater than $1.96\cdot10^{-8}$.
+
+The proof of Theorem~\ref{thm:main} uses the complex structure in Lemma~\ref{l:small}. The maximum modulus principle bounds a polynomial inside a disk by its values on the circle. A real polynomial on an interval is not bounded by its values at the two endpoints, so the argument does not transfer to \eqref{eq:real}. The spherical bound also needs homogeneity. Section~\ref{sec:affine} extends the bounds in balls and under Gaussian measure to affine conditions, but not the bound on the sphere.
+\insight{The bounds \eqref{eq:main} and \eqref{eq:real} are the same kind of quantity, the average of a two-dimensional union bound. Over $\R$ the zones in a plane are arcs. Arcs of prescribed lengths can tile the circle, so the planar arrangement attains the bound for every $n\ge2$. Over $\C$ the zones in dimension two are round caps, and three or more disjoint caps cannot fill a sphere. The bound is then attained by orthogonal directions, as long as the dimension provides enough of them.}
+
+\section*{Relation to prior work and scope of the contribution}
+The existence statement in Corollary~\ref{c:ball} is due to Ball \cite{ball} for linear forms and to Glazyrin, Karasev and Polyanskii \cite{gkp} for homogeneous polynomials. The proof of Ortega-Moreno \cite{om}, a streamlined version of Ball's, maximizes a weighted product of the linear forms on the sphere and applies the maximum modulus principle along a complex line in the direction $v_i$. The proof in \cite{gkp} extends this argument to polynomials. Lemma~\ref{l:small} also uses the maximum modulus principle along a complex line, but for every polynomial with the prescribed factors and with a quantitative bound. The new ingredient is the comparison of dimensions in \eqref{eq:loc}. For one real polynomial of degree $a$, \cite[Corollary~1.7]{gkp} gives a point of the Euclidean unit ball at distance at least $1/a$ from the zero set. Corollary~\ref{c:affine} is a volume bound for several complex polynomials, with squared distances.
+
+Functions such as $B_W$ are known as partial Bergman kernels. For general line bundles, the spaces of sections vanishing to high order along several subvarieties are studied by Coman, Marinescu and Nguy\^en \cite{cmn}. The present proof needs only explicit polynomials on the sphere and does not use that theory.
+
+Volumes of tubes about complex hypersurfaces were computed by Gray \cite{gray}. For a smooth hypersurface of degree $a$ and radii $r$ below the normal injectivity radius the normalized volume is $1-(1-a\sin^2r)^{d-1}$. B\"urgisser, Cucker and Lotz \cite[Theorem~1.3]{bcl} proved upper bounds for tubes of small radius about arbitrary complex projective varieties. These are linear in the degree and contain constants depending on the dimensions. For hypersurfaces Theorem~\ref{thm:poly} gives Gray's expression itself as an upper bound, without smoothness and for all radii with $a\sin^2r<1$, and it allows several hypersurfaces with different radii.
+
+The question of volume was studied before in the real case. Bakaev and Polyanskii \cite{bp} proved that among families of planks of given total width the volume covered in a Euclidean ball is largest for a single plank centered at the origin, answering a question of K. Bezdek. Part (ii) of Theorem~\ref{thm:main} is a complex counterpart, with $\sum_it_i$ in place of the total width. For zones on real spheres the volumetric conjecture is due to Kunisky \cite{kunisky}. The weighted form \eqref{eq:real} is proved in the preprint \cite{wvzc} when the normals span at most four dimensions.
+
+Barthe and Cordero-Erausquin \cite{bce} proved a correlation inequality for plurisubharmonic functions under complex Gaussian measures, one of them invariant under $z\mapsto e^{i\theta}z$, and deduced the product inequality for moments. The indicator function of a set $\{\abs{\ip vz}^2\ge t\}$ is not plurisubharmonic, so \eqref{eq:puod} is not an instance of their theorem.
+
+The main results of the present manuscript are the spherical bound \eqref{eq:main}, its polynomial form in Theorem~\ref{thm:poly}, and the comparison \eqref{eq:puod} of joint tails for arbitrary covariance. We have not found these statements in the literature that we examined. The literature comparison is not an exhaustive novelty or priority assessment. Section~\ref{sec:affine} deduces the affine bounds from the homogeneous theorem. The classification of equality cases, the exact minimum for $n>d$, and a spherical bound for shifted hyperplanes when $d\ge3$ remain open here.
+
+\section*{AI assistance and attribution statement}
+Generative AI, including OpenAI's ChatGPT, was used to carry out a substantial majority of the mathematical exploration, proof development, proof revision, literature comparison, and diagnostic checking underlying this manuscript. cyclemath formulated and directed the investigation, questioned intermediate claims, requested simplifications and corrections, and prepared the manuscript for public release. The designation ``Edited and released by cyclemath'' is intended to record that role without representing the mathematical content as solely or primarily the unaided work of cyclemath. The mathematical arguments and the novelty assessment have not received independent verification by a subject-matter expert, and the manuscript has not undergone peer review.
+
+Monte Carlo comparisons of \eqref{eq:main}, \eqref{eq:gauss}, Theorem~\ref{thm:poly} and Corollary~\ref{c:affine}, and numerical tests of Lemmas~\ref{l:dim} and~\ref{l:small}, were consistent with the statements. They are diagnostics and form no part of the proof. No proof-assistant formalization of these results is claimed.
+
+\begin{thebibliography}{99}
+\bibitem{bp} E. Bakaev and A. Polyanskii, \emph{Optimal partial plank coverings}, preprint (2026). \url{https://arxiv.org/abs/2607.27483}.
+\bibitem{ball} K. M. Ball, \emph{The complex plank problem}, Bull. London Math. Soc. 33 (2001), 433--442. \url{https://doi.org/10.1017/S002460930100813X}.
+\bibitem{bce} F. Barthe and D. Cordero-Erausquin, \emph{A Gaussian correlation inequality for plurisubharmonic functions}, Ann. Inst. Henri Poincar\'e Probab. Stat. 61 (2025), 2911--2920. \url{https://doi.org/10.1214/24-AIHP1492}. Preprint: \url{https://arxiv.org/abs/2207.03847}.
+\bibitem{bcl} P. B\"urgisser, F. Cucker and M. Lotz, \emph{Smoothed analysis of complex conic condition numbers}, J. Math. Pures Appl. 86 (2006), 293--309. \url{https://doi.org/10.1016/j.matpur.2006.06.001}. Preprint: \url{https://arxiv.org/abs/math/0605635}.
+\bibitem{cmn} D. Coman, G. Marinescu and V.-A. Nguy\^en, \emph{Holomorphic sections of line bundles vanishing along subvarieties}, preprint (2019). \url{https://arxiv.org/abs/1909.00328}.
+\bibitem{wvzc} cyclemath, \emph{The weighted volumetric zone conjecture in rank at most four}, Zenodo (2026). \url{https://doi.org/10.5281/zenodo.25529530}.
+\bibitem{gkp} A. Glazyrin, R. Karasev and A. Polyanskii, \emph{Covering by planks and avoiding zeros of polynomials}, Int. Math. Res. Not. IMRN (2023), no. 13, 11684--11700. \url{https://doi.org/10.1093/imrn/rnac259}. Preprint: \url{https://arxiv.org/abs/2112.05382}.
+\bibitem{gray} A. Gray, \emph{Volumes of tubes about complex submanifolds of complex projective space}, Trans. Amer. Math. Soc. 291 (1985), 437--449. \url{https://doi.org/10.1090/S0002-9947-1985-0800247-2}.
+\bibitem{jp} Z. Jiang and A. Polyanskii, \emph{Proof of L\'aszl\'o Fejes T\'oth's zone conjecture}, Geom. Funct. Anal. 27 (2017), 1367--1377. \url{https://doi.org/10.1007/s00039-017-0427-6}.
+\bibitem{kunisky} D. Kunisky, \emph{A revision of Litvak's conjecture on Gaussian minima and a volumetric zone conjecture}, preprint (2026). \url{https://arxiv.org/abs/2605.02023}.
+\bibitem{om} O. Ortega-Moreno, \emph{The complex plank problem, revisited}, Discrete Comput. Geom. 71 (2024), 683--687. \url{https://doi.org/10.1007/s00454-022-00423-7}.
+\end{thebibliography}
+\end{document}
